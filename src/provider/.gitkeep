@@ -1,0 +1,2 @@
+; Placeholder so git tracks this empty directory.
+; src/provider/ will hold provider_mock_ws.cpp + provider_esp32_ble.cpp stubs (task 09).
