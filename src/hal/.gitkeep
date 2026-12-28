@@ -1,0 +1,2 @@
+; Placeholder so git tracks this empty directory.
+; src/hal/ will hold hal_pc_sdl.cpp + hal_esp32_st7789.cpp stubs (task 09).

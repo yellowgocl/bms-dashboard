@@ -1,0 +1,2 @@
+; Placeholder so git tracks this empty directory.
+; src/ui/ will hold the pure LVGL 9 UI rendering layer (no ESP32 / BLE headers).

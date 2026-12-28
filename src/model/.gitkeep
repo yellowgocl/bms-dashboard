@@ -1,0 +1,2 @@
+; Placeholder so git tracks this empty directory.
+; src/model/ will hold BmsData (bms_data.h) per docs/01-PRD.md §3.2.
