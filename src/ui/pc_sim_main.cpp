@@ -19,6 +19,9 @@
 
 #include <SDL.h>
 
+#define SCREEN_W 320
+#define SCREEN_H 240
+
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>

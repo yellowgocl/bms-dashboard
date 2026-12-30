@@ -113,31 +113,31 @@ static ui_t s_ui;
 /* Animations (lv_anim_t)                                             */
 /* ------------------------------------------------------------------ */
 
-static void s_exec_power(lv_anim_t * a, int32_t v) {
-    (void)a;
+static void s_exec_power(void * var, int32_t v) {
+    (void)var;
     s_ui.disp_power = v;
     lv_label_set_text_fmt(s_ui.lbl_power, "%d W", (int)v);
     lv_obj_set_style_text_color(s_ui.lbl_power,
                                 v >= 0 ? C_CHARGE : C_DISCHARGE, 0);
 }
 
-static void s_exec_current(lv_anim_t * a, int32_t v) {
-    (void)a;
+static void s_exec_current(void * var, int32_t v) {
+    (void)var;
     s_ui.disp_current = v;
     lv_label_set_text_fmt(s_ui.lbl_current, "%d A", (int)v);
     lv_obj_set_style_text_color(s_ui.lbl_current,
                                 v >= 0 ? C_CHARGE : C_DISCHARGE, 0);
 }
 
-static void s_exec_voltage(lv_anim_t * a, int32_t v) {
-    (void)a;
+static void s_exec_voltage(void * var, int32_t v) {
+    (void)var;
     s_ui.disp_voltage = v;
     int32_t vp = v >= 0 ? v : -v;
     lv_label_set_text_fmt(s_ui.lbl_voltage, "%d.%d V", vp / 10, vp % 10);
 }
 
-static void s_exec_soc(lv_anim_t * a, int32_t v) {
-    (void)a;
+static void s_exec_soc(void * var, int32_t v) {
+    (void)var;
     s_ui.disp_soc = v;
     lv_label_set_text_fmt(s_ui.lbl_soc, "%d%%", (int)v);
 }
@@ -194,8 +194,8 @@ static void s_anim_soc(int32_t end) {
 /* Page transitions (cross-fade, lv_anim_t on screen opacity)         */
 /* ------------------------------------------------------------------ */
 
-static void s_opa_exec(lv_anim_t * a, int32_t v) {
-    lv_obj_set_style_opa((lv_obj_t *)lv_anim_get_var(a), (lv_opa_t)v, 0);
+static void s_opa_exec(void * var, int32_t v) {
+    lv_obj_set_style_opa((lv_obj_t *)var, (lv_opa_t)v, 0);
 }
 
 static void s_fade_ready(lv_anim_t * a) {
@@ -218,7 +218,7 @@ static void s_show_page(int page) {
     lv_obj_t * scr_prev = s_ui.screen[prev];
     lv_obj_t * scr_next = s_ui.screen[page];
 
-    lv_disp_load_scr(s_ui.disp, scr_next); /* next screen drawn underneath, opa 0 */
+    lv_screen_load(scr_next); /* next screen drawn underneath, opa 0 */
 
     static lv_anim_t a_out;
     lv_anim_init(&a_out);
@@ -424,7 +424,7 @@ void ui_demo_init(lv_display_t * disp) {
     s_ui.cur_page = PAGE_HOME;
     s_ui.transitioning = false;
 
-    lv_disp_load_scr(disp, s_ui.screen[PAGE_HOME]);
+    lv_screen_load(s_ui.screen[PAGE_HOME]);
 }
 
 void ui_demo_update(const BmsData * data) {

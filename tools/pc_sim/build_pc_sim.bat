@@ -9,7 +9,7 @@ rem ================================================================
 
 set "SCRIPT_DIR=%~dp0"
 rem tools\pc_sim\  ->  repo root (two levels up)
-set "REPO_ROOT=%SCRIPT_DIR..\.."
+set "REPO_ROOT=%SCRIPT_DIR%..\.."
 
 rem ---- External dependency locations --------------------------------
 rem LVGL 9 source root: %LVGL_ROOT% env, else third_party/lvgl under repo root.
@@ -83,7 +83,7 @@ if "!LVGL_SRC!"=="" (
 
 rem ---- Compile + link -----------------------------------------------------
 echo [pc_sim] compiling ...
-g++ -O2 -std=c++17 -Wall -Wextra -o "%OUT_EXE%" ^
+g++ -O2 -std=c++17 -fpermissive -DLV_CONF_INCLUDE_SIMPLE -Wall -Wextra -o "%OUT_EXE%" ^
     "%REPO_ROOT%\src\ui\pc_sim_main.cpp" ^
     "%REPO_ROOT%\src\ui\ui_demo.cpp" ^
     "%REPO_ROOT%\src\hal\hal_pc_sdl.cpp" ^
@@ -93,7 +93,7 @@ g++ -O2 -std=c++17 -Wall -Wextra -o "%OUT_EXE%" ^
     -I "%REPO_ROOT%\src" ^
     -I "%LVGL_ROOT%" ^
     -I "%LVGL_ROOT%\src" ^
-    -I "%SDL2_ROOT%\include" ^
+    -I "%SDL2_ROOT%\include\SDL2" ^
     -L "%SDL2_ROOT%\lib" ^
     -lmingw32 -lSDL2main -lSDL2 -mwindows
 if errorlevel 1 (

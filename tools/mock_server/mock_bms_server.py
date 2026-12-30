@@ -156,7 +156,12 @@ def push_loop():
             except OSError:
                 with _conns_lock:
                     _conns.discard(conn)
-        next_send += 0.1
+                try:
+                    conn.sock.close()
+                except OSError:
+                    pass
+                print("[Mock BMS] Client disconnected")
+        next_send = max(next_send + 0.1, time.monotonic())
 
 
 def main():
@@ -164,11 +169,23 @@ def main():
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind((HOST, PORT))
     srv.listen(64)
-    threading.Thread(target=push_loop, daemon=True).start()
-    while True:
-        sock, _ = srv.accept()
-        threading.Thread(target=serve_connection, args=(sock,), daemon=True).start()
+    srv.settimeout(0.5)  # 讓 Windows 下的 Ctrl+C 能正常中斷 accept()
 
+    print(f"[Mock BMS] WebSocket server listening on ws://{HOST}:{PORT} (Ctrl+C to stop)")
+    threading.Thread(target=push_loop, daemon=True).start()
+
+    try:
+        while True:
+            try:
+                sock, addr = srv.accept()
+                print(f"[Mock BMS] Client connected from {addr}")
+                threading.Thread(target=serve_connection, args=(sock,), daemon=True).start()
+            except socket.timeout:
+                continue
+    except KeyboardInterrupt:
+        print("\n[Mock BMS] Shutting down...")
+    finally:
+        srv.close()
 
 if __name__ == "__main__":
     main()
